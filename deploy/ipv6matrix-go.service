@@ -1,0 +1,22 @@
+[Unit]
+Description=IPv6 Matrix crawler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ipv6matrix
+Group=ipv6matrix
+WorkingDirectory=/srv/ipv6matrix-go
+ExecStart=/srv/ipv6matrix-go/bin/ipv6matrix-go -config /srv/ipv6matrix-go/config.json
+EnvironmentFile=-/etc/ipv6matrix-go.env
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+LimitNOFILE=65535
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target

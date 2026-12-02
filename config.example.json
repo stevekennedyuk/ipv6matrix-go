@@ -1,0 +1,23 @@
+{
+  "input_dir": "domains",
+  "output_dir": "crawls",
+  "state_db": "ips-go.db",
+  "blacklist": "blacklist",
+  "prefix_file": "v6prefix.conf",
+  "features": ["NS", "MX", "WWW", "NTP"],
+  "metrics": ["soa", "reverse", "tcp80", "tcp443", "tcp25", "tls", "ip6Type"],
+  "www_prefixes": ["www", "www6", "ipv6", "www.ipv6", "six"],
+  "ntp_prefixes": ["ntp", "time"],
+  "dns_servers": [],
+  "workers": 32,
+  "batch_size": 1000,
+  "timeout_seconds": 2,
+  "dns_timeout_seconds": 5,
+  "dns_attempts": 3,
+  "smtp_timeout_seconds": 10,
+  "ping_count": 5,
+  "ping_interval_ms": 200,
+  "max_ttl": 30,
+  "mtr_packet": "mtr-packet",
+  "mysql_dsn_env": ""
+}

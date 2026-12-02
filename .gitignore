@@ -1,0 +1,10 @@
+/bin/
+/config.json
+/domains/
+/crawls/
+*.db
+*.db-shm
+*.db-wal
+*.db.lock
+*.mmdb
+.DS_Store
