@@ -201,7 +201,8 @@ func matrixPath(p string) bool {
 			return true
 		}
 		if strings.HasPrefix(parts[0], "domain-") {
-			return len(parts[0]) > 7
+			_, err := BuildDomain(strings.TrimPrefix(parts[0], "domain-"), nil)
+			return err == nil
 		}
 		if strings.HasPrefix(parts[0], "country-") {
 			return len(parts[0]) == 10 && asciiLetters(parts[0][8:])

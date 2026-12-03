@@ -57,7 +57,7 @@ define(function (require) {
 					var d = this.model.get('domain');
 					html = this.titleTemplate({
 						sub: 'Domain',
-						title: d ? d : 'Global'
+						title: d ? _.escape(d) : 'Global'
 					});
 					break;
 				default:

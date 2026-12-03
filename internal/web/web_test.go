@@ -242,7 +242,7 @@ func TestPagesEmbeddedAssetsMethodsAndModes(t *testing.T) {
 	if w.Code != 304 {
 		t.Fatal("asset ETag ignored")
 	}
-	for _, path := range []string{"/.git/config", "/config.json", "/templates/index.gohtml", "/js/../README.md", "/not-found"} {
+	for _, path := range []string{"/.git/config", "/config.json", "/templates/index.gohtml", "/js/../README.md", "/not-found", "/domain-%3Cimg%20src=x%20onerror=alert(1)%3E"} {
 		if w := get(t, s, path, ""); w.Code != 404 {
 			t.Fatalf("private/unrecognised path exposed: %s", path)
 		}

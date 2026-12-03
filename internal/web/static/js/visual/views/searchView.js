@@ -12,6 +12,7 @@ define(function (require) {
             this.$input.typeahead({
                 name: 'domains',
                 limit: 20,
+                template: function(datum) { return '<p>' + _.escape(datum.value) + '</p>'; },
                 //prefetch: '/js/visual/static/slim-2.json',
                 //valueKey: 'name'
                 remote: this.model.get('apiNode') + "data" + '/domain/search-%QUERY'
@@ -41,7 +42,7 @@ define(function (require) {
 			dbg(domain);
 
 			this.model.set('domain', domain);
-			Backbone.history.navigate(this.model.get('pageBase') + "-" + domain, {trigger: true});
+			Backbone.history.navigate(this.model.get('pageBase') + "-" + encodeURIComponent(domain), {trigger: true});
 		}
 
 	});

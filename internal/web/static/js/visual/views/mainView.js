@@ -503,11 +503,11 @@ define(function (require) {
                 'pageBase' : '/domain'
 			});
 			this.model.mapModel.set({
-				'loadUrl': this.model.get('domain') ? '/domain-' + this.model.get('domain') : '',
+				'loadUrl': this.model.get('domain') ? '/domain-' + encodeURIComponent(this.model.get('domain')) : '',
 				'processData': processData
 			});
 			this.model.detailModel.set({
-				'loadUrl': this.model.get('domain') ? '/domain-' + this.model.get('domain') : '',
+				'loadUrl': this.model.get('domain') ? '/domain-' + encodeURIComponent(this.model.get('domain')) : '',
 				'processData': processData,
 				'genColumns': genColumns,
 				'group': 'domain' //hack, shouldn't need to do this
