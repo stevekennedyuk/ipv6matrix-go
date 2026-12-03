@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Tracking IPv6 connectivity around the world">
+    <meta name="author" content="IPv6 Matrix contributors">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/fontello.css">
+    <script data-main="/js/visual-app" src="/js/lib/require.js"></script>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/nv.d3.css">
+  <link rel="stylesheet" href="/css/go-web.css"></head>
+  <body>
+    <header class="container-full clearfix" id="header"><a id="title" href="/"><img class="logo" src="/images/logo.png"><img class="logo white" src="/images/logo_w.png">
+        <div>IPv6Matrix</div></a>
+      <ul id="menu">{{range .Navigation}}<li{{if eq $.Page .Key}} class="active"{{end}}><a href="{{.Path}}" data-bypass>{{.Label}}</a></li>{{end}}</ul>
+    </header>
+    <nav id="nav">
+      <ul>
+        <li><a class="icon-globe" href="/"></a>
+        </li>
+        <li><a href="/hosts">IPv6 Hosts</a>
+        </li>
+        <li><a href="/dualstack">Dual Stack</a>
+        </li>
+        <li><a href="/ping">Ping</a>
+        </li>
+        <li><a href="/path">Path</a>
+        </li>
+        <li><a href="/reach">Reachability</a>
+        </li>
+        <li><a href="/domains">IPv6 Domains</a>
+        </li>
+        <li><a href="/domain">Domain Search</a>
+        </li>
+      </ul>
+    </nav>
+    <div id="page">
+      <div id="sidebar">
+        <div id="sidebar-inner">
+          <div id="view-title">
+            <div class="main title"></div>
+            <div class="detail"></div>
+            <div class="date"></div>
+            <div class="desc"></div>
+            <div class="api"></div>
+          </div>
+        </div>
+      </div>
+      <div id="content-outer">
+        <div id="content">
+        </div>
+      </div>
+    </div>
+    {{.ClientTemplates}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  {{if .Demo}}<aside id="demo-banner" title="Illustrative measurements; not a live crawl">Demo data</aside>{{end}}<div id="data-status" role="status" hidden></div></body>
+</html>

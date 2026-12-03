@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Tracking IPv6 connectivity around the world">
+    <meta name="author" content="IPv6 Matrix contributors">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/fontello.css">
+  <link rel="stylesheet" href="/css/go-web.css"></head>
+  <body>
+    <header class="container-full clearfix" id="header"><a id="title" href="/"><img class="logo" src="/images/logo.png"><img class="logo white" src="/images/logo_w.png">
+        <div>IPv6Matrix</div></a>
+      <ul id="menu">{{range .Navigation}}<li{{if eq $.Page .Key}} class="active"{{end}}><a href="{{.Path}}" data-bypass>{{.Label}}</a></li>{{end}}</ul>
+    </header>
+    <nav id="nav">
+    </nav>
+    <div id="page">
+      <div id="sidebar">
+        <div id="sidebar-inner">
+          <ul class="outer">
+            <li class="title"><a href="#about">About</a></li>
+            <li><a href="#crawler">The Crawler</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#web">Website</a></li>
+            <li><a href="#tech">Technologies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="content-outer">
+        <div id="content">
+          <h1 id="about">About</h1>
+          <p>The IPv6Matrix is a tool to gather and visualise data on IPv6 (Internet Protocol v6) deployment and accessibility around the world.  Data is regularly gathered by our crawler and is available to view on the website as soon as it has been processed.</p>
+          <h2 id="crawler">The Crawler</h2>
+          <p>The Crawler is used to gather data on the deployment of IPv6 across the internet.  It was originally developed in Python by a team at Nile University and had been running consistently from September 2010 to June 2020.</p>
+          <p>It was then rewritten by <a href='https://www.linkedin.com/in/jameslawrie/'>James Lawrie</a> at <a href='https://silvermou.se/'>Silvermouse</a> in 2021.</p>
+          <p>Data is sourced by querying the DNS records of the top 1 million domains as rated by Majestic Million.  In particular, data is gathered about the IPv6 deployment across any Web, Mail, Time and Name servers listed in those records.  Further processing is performed on the hosts identified, including geolocation, ping and path comparison between IPv4 and v6 hosts, along with the comparable reachability of v4 and v6 services.</p>
+          <h2 id="api">API</h2>
+          <p>All of our data is freely available for use via the API, however we request that appropriate credit is given.  For more information on how to use the API, visit our <a href='api'>API documentation page</a>.</p>
+          <h2 id="web">Website</h2>
+<p>This edition serves the website and its API with Go. Its charts continue to run in the browser with the original JavaScript interface.</p>
+          <p>This website has been updated in 2013, and again in 2021, to provide better and more compelling visualisations of our data, along with a focus on historical and geographical data to show how v6 adoption has progressed since 2010.</p>
+          <h2 id="tech">Technologies</h2>
+          <p>This website makes use of the following technologies:</p>
+          <ul>
+            <li>Go: HTTP server, templates and data API</li>
+            <li>Javascript:</li>
+            <ul>
+              <li><b><a href='http://d3js.org/'>d3.js</b></li>
+              <li><b><a href='http://nvd3.org/'>nvd3.js</b></li>
+            </ul>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  {{if .Demo}}<aside id="demo-banner" title="Illustrative measurements; not a live crawl">Demo data</aside>{{end}}<div id="data-status" role="status" hidden></div></body>
+</html>

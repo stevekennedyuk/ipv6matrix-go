@@ -1,0 +1,21 @@
+[Unit]
+Description=IPv6 Matrix website and data API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ipv6matrix
+Group=ipv6matrix
+WorkingDirectory=/srv/ipv6matrix-go
+ExecStart=/srv/ipv6matrix-go/bin/ipv6matrix-web -listen 127.0.0.1:3000
+EnvironmentFile=/etc/ipv6matrix-web.env
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

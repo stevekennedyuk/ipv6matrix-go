@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Tracking IPv6 connectivity around the world">
+    <meta name="author" content="IPv6 Matrix contributors">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/fontello.css">
+  <link rel="stylesheet" href="/css/go-web.css"></head>
+  <body>
+    <header class="container-full clearfix" id="header"><a id="title" href="/"><img class="logo" src="/images/logo.png"><img class="logo white" src="/images/logo_w.png">
+        <div>IPv6Matrix</div></a>
+      <ul id="menu">{{range .Navigation}}<li{{if eq $.Page .Key}} class="active"{{end}}><a href="{{.Path}}" data-bypass>{{.Label}}</a></li>{{end}}</ul>
+    </header>
+    <nav id="nav">
+    </nav>
+    <div id="page">
+      <div id="sidebar">
+        <div id="sidebar-inner">
+          <ul class="outer">
+            <li class="title"><a href="#api">API</a></li>
+            <li><a href="#formats">Accessing the API</a></li>
+            <li><a href="#formats">Data formats</a>
+              <ul>
+                <li><a href="#json">JSON</a></li>
+                <li><a href="#xml">XML</a></li>
+                <li><a href="#html">HTML</a></li>
+                <li><a href="#csv">CSV</a></li>
+                <li><a href="#generic">Generic request</a></li>
+              </ul>
+            </li>
+            <li><a href="#resources">Resources & URIs</a>
+              <ul>
+                <li><a href="#hosts">IPv6 Hosts</a></li>
+                <li><a href="#dualstack">Dual Stack</a></li>
+                <li><a href="#ping">Ping</a></li>
+                <li><a href="#path">Path</a></li>
+                <li><a href="#reach">Reachability</a></li>
+                <li><a href="#domains">IPv6 Domains</a></li>
+                <li><a href="#search">Domain Search</a></li>
+                <li><a href="#country">Country Overview</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div id="content-outer">
+        <div id="content">
+          <h1 id="api">API</h1>
+          <p>IPv6Matrix gives open access to all analysed crawler data via a <b>RESTful</b> API.</p>
+          <p>The API has been designed to be easy to understand and to return information with an appropriate level of detail, in a variety of common data formats.</p>
+          <h2 id="formats">Accessing the API</h2>
+          <p>To access data from the API an <b>HTTP GET</b> request must be made to a resource URI.</p>
+          <p>An example request would be to <a href="/data/hosts/group-country">/data/hosts/group-country</a> which returns IPv6 Host data by date and grouped by country.</p>
+          <h2 id="formats">Data formats</h2>
+          <p>The API offers JSON, XML, HTML and CSV data formats.</p>
+          <p>The data format is specified as the first identifier or as a subdomain. For example: <tt>ipv6matrix.org/json</tt> or <tt>json.ipv6matrix.org</tt>.</p>
+          <h3 id="json">JSON</h3>
+          <p><tt>/json</tt> returns an <b>application/json</b> response. All JSON responses are heirachically structured by key, in order of the data selection defined by the URI. This simplifies data access and reduces response sizes.</p>
+          <p>For example:</p>
+          <pre>// request URI: /json/hosts/group-country
+// JSON response, grouped by date then country:
+
+{
+  "2010-09-13" : {
+    "AD" : { "hosts" : 38, "hosts6" : 0 },
+    "AE" : { "hosts" : 1087, "hosts6" : 5 },
+    ...
+  },
+  "2010-10-23" : {
+    "AD" : { "hosts" : 38, "hosts6" : 0 },
+    "AE" : { "hosts" : 1093, "hosts6" : 5 },
+    ...
+  },
+  ...
+}
+</pre>
+          <h3 id="xml">XML</h3>
+          <p><tt>/xml</tt> returns a <b>text/xml</b> response. All XML responses are mirror representations of the database reponse, returning each row and column as an individual tag.</p>
+          <p>For example:</p>
+          <pre>// request URI: <a href="/xml/hosts/group-country">/xml/hosts/group-country</a>
+// XML response:
+
+&lt;response&gt;
+  &lt;row&gt;
+    &lt;date&gt;2010-09-13&lt;/date&gt;
+    &lt;hosts&gt;38&lt;/hosts&gt;
+    &lt;hosts6&gt;0&lt;/hosts6&gt;
+    &lt;country&gt;AD&lt;/country&gt;
+  &lt;/row&gt;
+  &lt;row&gt;
+    &lt;date&gt;2010-09-13&lt;/date&gt;
+    &lt;hosts&gt;1087&lt;/hosts&gt;
+    &lt;hosts6&gt;5&lt;/hosts6&gt;
+    &lt;country&gt;AE&lt;/country&gt;
+  &lt;/row&gt;
+  ...
+&lt;/response&gt;
+</pre>
+          <h3 id="html">HTML</h3>
+          <p><tt>/html</tt> returns a <b>text/html</b> response. All HTML responses are mirror representations of the database reponse, returning the data in a table.</p>
+          <p>For example:</p>
+          <pre>// request URI: <a href="/html/hosts/group-country">/html/hosts/group-country</a>
+// HTML response:
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td&gt;date&lt;/td&gt;
+    &lt;td&gt;hosts&lt;/td&gt;
+    &lt;td&gt;hosts6&lt;/td&gt;
+    &lt;td&gt;country&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;2010-09-13&lt;/td&gt;
+    &lt;td&gt;38&lt;/td&gt;
+    &lt;td&gt;0&lt;/td&gt;
+    &lt;td&gt;AD&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;2010-09-13&lt;/td&gt;
+    &lt;td&gt;1087&lt;/td&gt;
+    &lt;td&gt;5&lt;/td&gt;
+    &lt;td&gt;AE&lt;/td&gt;
+  &lt;/tr&gt;
+  ...
+&lt;/table>
+</pre>
+          <h3 id="csv">CSV</h3>
+          <p><tt>/csv</tt> returns a <b>text/plain</b> response. All CSV responses are mirror representations of the database reponse, returning the data in a comma seperated format.</p>
+          <p>For example:</p>
+          <pre>// request URI: <a href="/csv/hosts/group-country">/csv/hosts/group-country</a>
+// CSV response:
+
+date,hosts,hosts6,country
+2010-09-13,38,0,AD
+2010-09-13,1087,5,AE
+...
+</pre>
+          <h3 id="generic">Generic request</h3>
+          <p><tt>/data</tt> attempts to return the corresponding format to the request's <b>Accept</b> header field. If a format is not specified, JSON is the default; unsupported Accept types return HTTP 406.</p>
+          <p>For example <a href="/data/hosts/group-country">/data/hosts/group-country</a> will return HTML, to match your browsers default text/html Accept header.</p>
+          <h2 id="resources">Resources & URIs</h2>
+          <p>Below is a description of each URI endpoint and the data it returns.</p>
+          <h3 id="hosts"><span>IPv6 Hosts</span><a class="link" href="/data/hosts">/hosts</a></h3>
+          <p>The total number of crawled Hosts and how many of those have some IPv6 implementation.</p>
+          <p><tt>/hosts</tt> Summary of total IPv6 Hosts by date.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>hosts6</b>.</p>
+          <p><tt>/hosts/group-:group</tt> A more detailed breakdown by group type.<br>Grouped by either; <b>country</b>, <b>tld</b> or <b>type</b>.<br>Returns columns;<b>date</b>, <b>hosts</b>, <b>hosts6</b>, <b>:group</b>.</p>
+          <p><tt>/hosts/group-:group/country-:country</tt> Grouped data for a specific country,<br>any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>hosts6</b>, <b>:group</b>.</p>
+          <p>Column data types:</p>
+          <ul>
+            <li><b>date</b>: Date string</li>
+            <li><b>hosts</b>: Total number of Hosts</li>
+            <li><b>hosts6</b>: Total number of IPv6 enabled Hosts</li>
+            <li><b>:group</b></li>
+            <ul>
+              <li><b>country</b>: Geo located Alpha-2 country code</li>
+              <li><b>tld</b>: Top Level Domain (TLD)</li>
+              <li><b>type</b>: Service type (WWW / MX / NTP / NS)</li>
+            </ul>
+          </ul>
+          <h3 id="dualstack"><span>Dual Stack</span><a class="link" href="/data/dualstack">/dualstack</a></h3>
+          <p>The total number for each Host IP implementation (IPv6, IPv6, Dual Stack, No IP).</p>
+          <p><tt>/dualstack</tt> Summary of Dual Stack data.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>hosts4</b>, <b>hosts6</b>, <b>dualstack</b>, <b>noip</b>.</p>
+          <p><tt>/dualstack/group-:group</tt> A more detailed breakdown.<br>Grouped by either; <b>country</b>, <b>tld</b> or <b>type</b>.<br>Returns columns;<b>date</b>, <b>hosts</b>, <b>hosts4</b>, <b>hosts6</b>, <b>dualstack</b>, <b>noip</b>, <b>:group</b>.</p>
+          <p><tt>/dualstack/group-:group/country-:country</tt> Data for a specific country.<br>Any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>hosts4</b>, <b>hosts6</b>, <b>dualstack</b>, <b>noip</b>, <b>:group</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>hosts</b>: Total number of Hosts</li>
+              <li><b>hosts4</b>: Total number of IPv4 only Hosts</li>
+              <li><b>hosts6</b>: Total number of IPv6 only Hosts</li>
+              <li><b>dualstack</b>: Total number of Dual Stack Hosts</li>
+              <li><b>noip</b>: Total number of Hosts with an IP implementation</li>
+              <li><b>:group</b></li>
+              <ul>
+                <li><b>country</b>: Geo located Alpha-2 country code</li>
+                <li><b>tld</b>: Top Level Domain (TLD)</li>
+                <li><b>type</b>: Service type (WWW / MX / NTP / NS)</li>
+              </ul>
+            </ul>
+          </p>
+          <h3 id="ping"><span>Ping</span><a class="link" href="/data/ping">/ping</a></h3>
+          <p>The average response times over IPv4 and IPv6 for Dual Stack Hosts.</p>
+          <p><tt>/ping</tt> Summary of Ping data.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>faster</b>, <b>ping4</b>, <b>ping6</b>.</p>
+          <p><tt>/ping/group-:group</tt> A more detailed breakdown.<br>Grouped by either; <b>country</b>, <b>tld</b> or <b>type</b>.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>faster</b>, <b>ping4</b>, <b>ping6</b>, <b>:group</b>.</p>
+          <p><tt>/ping/group-:group/country-:country</tt> Data for a specific country.<br>Any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>faster</b>, <b>ping4</b>, <b>ping6</b>, <b>:group</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>hosts</b>: Total number of successfully Pinged Dual Stack Hosts</li>
+              <li><b>faster</b>: Total number of lower IPv6 response times than IPv4</li>
+              <li><b>ping4</b>: Total sum of IPv4 response time (ms)</li>
+              <li><b>ping6</b>: Total sum of IPv6 response time (ms)</li>
+              <li><b>:group</b></li>
+              <ul>
+                <li><b>country</b>: Geo located Alpha-2 country code</li>
+                <li><b>tld</b>: Top Level Domain (TLD)</li>
+                <li><b>type</b>: Service type (WWW / MX / NTP / NS)</li>
+              </ul>
+            </ul>
+          </p>
+          <h3 id="path"><span>Path</span><a class="link" href="/data/path">/path</a></h3>
+          <p>The average Traceroute length of IPv4 and IPv6 for Dual Stack Hosts.</p>
+          <p><tt>/path</tt> Summary of Path data.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>fewer</b>, <b>hops4</b>, <b>hops6</b>.</p>
+          <p><tt>/path/group-:group</tt> A more detailed breakdown.<br>Grouped by either; <b>country</b>, <b>tld</b> or <b>type</b>.<br>Returns columns;<b>date</b>, <b>hosts</b>, <b>fewer</b>, <b>hops4</b>, <b>hops6</b>, <b>:group</b>.</p>
+          <p><tt>/path/group-:group/country-:country</tt> Data for a specific country.<br>Any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>hosts</b>, <b>fewer</b>, <b>hops4</b>, <b>hops6</b>, <b>:group</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>hosts</b>: Total number of successfully Tracerouted Dual Stack Hosts</li>
+              <li><b>fewer</b>: Total number of IPv6 Path lengths with fewer Hops than IPv4</li>
+              <li><b>hops4</b>: Total sum of IPv4 Hop count</li>
+              <li><b>hops6</b>: Total sum of IPv6 Hop count</li>
+              <li><b>:group</b></li>
+              <ul>
+                <li><b>country</b>: Geo located Alpha-2 country code</li>
+                <li><b>tld</b>: Top Level Domain (TLD)</li>
+                <li><b>type</b>: Service type (WWW / MX / NTP / NS)</li>
+              </ul>
+            </ul>
+          </p>
+          <h3 id="reach"><span>Reacability</span><a class="link" href="/data/reach">/reach</a></h3>
+          <p>The total number of Hosts that are Reachable over each Protocol (HTTP / HTTPS / SMTPS).</p>
+          <p><tt>/reach</tt> Summary of Reachability data.<br>Returns columns; <b>date</b>, <b>hosts4</b>, <b>hosts6</b>, <b>reach4</b>, <b>reach6</b>.</p>
+          <p><tt>/reach/group-:group</tt> A more detailed breakdown.<br>Grouped by either; <b>country</b>, <b>tld</b> or <b>service</b>.<br>Returns columns;<b>date</b>, <b>date</b>, <b>hosts4</b>, <b>hosts6</b>, <b>reach4</b>, <b>reach6</b>, <b>:group</b>.</p>
+          <p><tt>/reach/group-:group/country-:country</tt> Data for a specific country.<br>Any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>hosts4</b>, <b>hosts6</b>, <b>reach4</b>, <b>reach6</b>, <b>:group</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>hosts4</b>: Total number of IPv4 services</li>
+              <li><b>hosts6</b>: Total number of IPv6 services</li>
+              <li><b>reach4</b>: Total number of successful IPv4 responses</li>
+              <li><b>reach6</b>: Total number of successful IPv6 responses</li>
+              <li><b>:group</b></li>
+              <ul>
+                <li><b>country</b>: Geo located Alpha-2 country code</li>
+                <li><b>tld</b>: Top Level Domain (TLD)</li>
+                <li><b>service</b>: Protocol type (HTTP / HTTPS / SMTPS)</li>
+              </ul>
+            </ul>
+          </p>
+          <h3 id="domains"><span>Domains</span><a class="link" href="/data/domains">/domains</a></h3>
+          <p>The total number of IPv6 enabled Domains.</p>
+          <p><tt>/domains</tt> Summary of Domains data.<br>Returns columns; <b>date</b>, <b>domains</b>, <b>domains6</b>, <b>www</b>, <b>ns</b>, <b>mx</b>, <b>ntp</b>.</p>
+          <p><tt>/domains/group-:group</tt> A more detailed breakdown.<br>Grouped by either; <b>country</b> or <b>tld</b>.<br>Returns columns; <b>date</b>, <b>domains</b>, <b>domains6</b>, <b>www</b>, <b>ns</b>, <b>mx</b>, <b>ntp</b>, <b>:group</b>.</p>
+          <p><tt>/domains/group-:group/country-:country</tt> Data for a specific country.<br>Any ISO 3166 Alpha-2 country code e.g. <b>fr</b>, <b>gb</b>, <b>us</b> etc.<br>Returns columns; <b>date</b>, <b>domains</b>, <b>domains6</b>, <b>www</b>, <b>ns</b>, <b>mx</b>, <b>ntp</b>, <b>:group</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>domains</b>: Total number of Domains</li>
+              <li><b>domains6</b>: Total number of IPv6 enabled Domains</li>
+              <li><b>www</b>: Total number of Domains with at least one IPv6 enabled Web service (WWW)</li>
+              <li><b>ns</b>: Total number of Domains with at least one IPv6 enabled Name service (NS)</li>
+              <li><b>mx</b>: Total number of Domains with at least one IPv6 enabled Mail service (MX)</li>
+              <li><b>ntp</b>: Total number of Domains with at least one IPv6 enabled Time service (NTP)</li>
+              <li><b>:group</b></li>
+              <ul>
+                <li><b>country</b>: Geo located Alpha-2 country code</li>
+                <li><b>tld</b>: Top Level Domain (TLD)</li>
+              </ul>
+            </ul>
+          </p>
+          <h3 id="search"><span>Domain Search</span><a class="link" href="/data/domain-google.com">/domain-google.com</a></h3>
+          <p>Detailed data for a specific domain and domain search functionality.</p>
+          <p><tt>/domain-:domain</tt> All data gathered on a specific <b>:domain</b> by date.<br>Returns columns; <b>date</b>, <b>country</b>, <b>www_hosts</b>, <b>www_hosts6</b>, <b>mx_hosts</b>, <b>mx_hosts6</b>, <b>ns_hosts</b>, <b>ns_hosts6</b>, <b>ntp_hosts</b>, <b>ntp_hosts6</b>, <b>http4</b>, <b>http6</b>, <b>https4</b>, <b>https6</b>, <b>smtp4</b>, <b>smtp6</b>, <b>faster</b>, <b>pingratio</b>, <b>fewer</b>, <b>hopratio</b>.</p>
+          <p><tt>/domain/search-:search</tt> Search for a domain starting with the string <b>:search</b>.<br>Returns a list of matched Domains.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>country</b>: Geo located Alpha-2 country code</li>
+              <li><b>www_hosts</b>: Total number of DNS entries for WWW</li>
+              <li><b>www_hosts6</b>: Total number of IPv6 DNS entries for WWW</li>
+              <li><b>mx_hosts6</b>: Total number of DNS entries for MX</li>
+              <li><b>mx_hosts6</b>: Total number of IPv6 DNS entries for MX</li>
+              <li><b>ns_hosts6</b>: Total number of DNS entries for NS</li>
+              <li><b>ns_hosts6</b>: Total number of IPv6 DNS entries for NS</li>
+              <li><b>ntp_hosts6</b>: Total number of DNS entries for NTP</li>
+              <li><b>ntp_hosts6</b>: Total number of IPv6 DNS entries for NTP</li>
+              <li><b>http4</b>: Total number of successful HTTP responses over IPv4</li>
+              <li><b>http6</b>: Total number of successful HTTP responses over IPv6</li>
+              <li><b>https4</b>: Total number of successful HTTPS responses over IPv4</li>
+              <li><b>https6</b>: Total number of successful HTTPS responses over IPv6</li>
+              <li><b>smtp4</b>: Total number of successful SMTPS responses over IPv4</li>
+              <li><b>smtp6</b>: Total number of successful SMTPS responses over IPv6</li>
+              <li><b>faster</b>: Total number of lower IPv6 response times than IPv4</li>
+              <li><b>pingratio</b>: Ratio of IPv6 to IPv4 Ping (= IPv6 Ping / IPv4 Ping)</li>
+              <li><b>fewer</b>: Total number of IPv6 Path lengths with fewer Hops than IPv4</li>
+              <li><b>hopratio</b>: Ratio of IPv6 to IPv4 Path lengths (= IPv6 Path / IPv4 Path)</li>
+            </ul>
+          </p>
+          <h3 id="country"><span>Country Overview</span><a class="link" href="/data/country-gb">/country-gb</a></h3>
+          <p>Detailed data for a specific country.</p>
+          <p><tt>/country-:country</tt> All data gathered on for a specific <b>:country</b> by date.<br>Returns columns; <b>date</b>, <b>country</b>, <b>hosts</b>, <b>hosts4</b>, <b>hosts6</b>, <b>hosts6only</b>, <b>dualstack</b>, <b>noip</b>, <b>pinghosts</b>, <b>faster</b>, <b>ping4</b>, <b>ping6</b>, <b>pathhosts</b>, <b>fewer</b>, <b>hops4</b>, <b>hops6</b>.</p>
+          <p>Column data types:
+            <ul>
+              <li><b>date</b>: Date string</li>
+              <li><b>country</b>: Geo located Alpha-2 country code</li>
+              <li><b>hosts</b>: Total number of Hosts</li>
+              <li><b>hosts4</b>: Total number of IPv4 enabled Hosts</li>
+              <li><b>hosts6</b>: Total number of IPv6 enabled Hosts</li>
+              <li><b>hosts6only</b>: Total number of IPv6 only Hosts</li>
+              <li><b>dualstack</b>: Total number of Dual Stack Hosts</li>
+              <li><b>noip</b>: Total number of Hosts without an IP implementation</li>
+              <li><b>pinghosts</b>: Total number of successfully Pinged Dual Stack Hosts</li>
+              <li><b>faster</b>: Total number of Hosts with IPv6 Pings lower than IPv4</li>
+              <li><b>ping4</b>: Total sum of IPv4 Ping</li>
+              <li><b>ping6</b>: Total sum of IPv6 Ping</li>
+              <li><b>pathhosts</b>: Total number of successfully Tracerouted Dual Stack Hosts</li>
+              <li><b>fewer</b>: Total number of Hosts with fewer IPv6 Hops than IPv5</li>
+              <li><b>hops4</b>: Total sum of IPv4 Hop counts</li>
+              <li><b>hops6</b>: Total sum of IPv6 Hop counts</li>
+            </ul>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  {{if .Demo}}<aside id="demo-banner" title="Illustrative measurements; not a live crawl">Demo data</aside>{{end}}<div id="data-status" role="status" hidden></div></body>
+</html>

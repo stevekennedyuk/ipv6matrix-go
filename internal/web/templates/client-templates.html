@@ -1,0 +1,1578 @@
+<script id="template-map" type="text/template">
+      <div class="container-full clearfix" id="map">
+        <ul class="buttons" id="map-buttons">
+          <li class="icon-zoom-in zoom"></li>
+          <li class="icon-zoom-out zoom"></li>
+          <li class="icon-resize-normal zoom"></li>
+          <li class="icon-help" title="Click and drag the globe to rotate"></li>
+        </ul>
+        <svg id="map-svg"></svg>
+        <div class="spacer"></div>
+        <div class="container">
+          <div class="legend">
+            <svg></svg><span class="label">Legend Text</span>
+          </div>
+        </div>
+      </div>
+    </script>
+<script id="template-panel" type="text/template">
+      <div class="container">
+        <div class="heading"><span class="title"></span>
+          <div class="icon-help"></div>
+        </div>
+        <div class="panel"></div>
+      </div>
+    </script>
+<script id="template-controller" type="text/template">
+      <div id="controller">
+        <div class="panel">
+          <table class="full">
+            <tr>
+              <td class="slider"></td>
+              <td class="groups">
+                <div class="button" id="groups-button"><span class="current">Group by</span><span class="icon-up-dir"></span></div>
+                <ul id="groups-list"></ul>
+              </td>
+              <td class="settings">
+                <div class="icon-cog button" id="settings-button"></div>
+              </td>
+            </tr>
+          </table>
+          <div class="settings"></div>
+        </div>
+      </div>
+    </script>
+<script id="template-controller-group" type="text/template">
+      <li data-type="<%= group %>"><a><%= label %></a>
+        <div class="icon-help" title="<%= desc %>"></div>
+      </li>
+    </script>
+<script id="template-slider" type="text/template">
+      <div id="slider">
+        <div class="ticks"></div>
+        <div class="inner">
+          <div class="handle tick">
+            <div class="left icon-left-open-1"></div>
+            <div class="label"></div>
+            <div class="right icon-right-open-1"></div>
+          </div>
+          <div class="tick left"></div>
+          <div class="tick right"></div>
+        </div>
+      </div>
+    </script>
+<script id="template-settings" type="text/template">
+      <table class="full" id="settings">
+        <td>
+          <div class="title">Advanced settings</div>
+          <label>
+            <select id="select-sample">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="500">500</option>
+              <option value="1000">1000</option>
+              <option value="2000">2000</option>
+            </select>Minimum hosts
+          </label>
+        </td>
+        <td>
+          <div class="title">Filter Service Types</div>
+          <div class="tree" id="tree-type">
+            <ul>
+              <li class="collapsed">
+                <label>
+                  <input class="all" type="checkbox" checked>All Service Types
+                </label>
+                <ul class="scroll">
+                  <li>
+                    <label>
+                      <input type="checkbox" checked data-type="WWW">WWW
+                    </label>
+                  </li>
+                  <li>
+                    <label>
+                      <input type="checkbox" checked data-type="MX">MX
+                    </label>
+                  </li>
+                  <li>
+                    <label>
+                      <input type="checkbox" checked data-type="NS">NS
+                    </label>
+                  </li>
+                  <li>
+                    <label>
+                      <input type="checkbox" checked data-type="NTP">NTP
+                    </label>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </td>
+        <td>
+          <div class="title">Filter TLDs</div>
+          <div class="tree" id="tree-tld">
+            <ul>
+              <li class="collapsed">
+                <label>
+                  <input class="all" type="checkbox" checked>All TLDs
+                </label>
+                <ul>
+                  <li class="collapsed">
+                    <label>
+                      <input type="checkbox" checked>gTLDs
+                    </label>
+                    <ul class="scroll">
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="aero">aero
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="asia">asia
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="biz">biz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cat">cat
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="com">com
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="coop">coop
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="edu">edu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gov">gov
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="info">info
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="int">int
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="jobs">jobs
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mil">mil
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mobi">mobi
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="museum">museum
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="name">name
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="net">net
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="org">org
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pro">pro
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tel">tel
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="travel">travel
+                        </label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+                <ul>
+                  <li class="collapsed">
+                    <label>
+                      <input type="checkbox" checked>ccTLDs
+                    </label>
+                    <ul class="scroll">
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ac">ac
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ad">ad
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ae">ae
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="af">af
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ag">ag
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ai">ai
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="al">al
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="am">am
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="an">an
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ao">ao
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="aq">aq
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ar">ar
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="as">as
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="at">at
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="au">au
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="aw">aw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ax">ax
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="az">az
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ba">ba
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bb">bb
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bd">bd
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="be">be
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bf">bf
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bg">bg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bh">bh
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bi">bi
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bj">bj
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bm">bm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bn">bn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bo">bo
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="br">br
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bs">bs
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bt">bt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bw">bw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="by">by
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="bz">bz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ca">ca
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cc">cc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cd">cd
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cf">cf
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cg">cg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ch">ch
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ci">ci
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ck">ck
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cl">cl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cm">cm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cn">cn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="co">co
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cr">cr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cs">cs
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cu">cu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cv">cv
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cx">cx
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cy">cy
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="cz">cz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="de">de
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="dj">dj
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="dk">dk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="dm">dm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="do">do
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="dz">dz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ec">ec
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ee">ee
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="eg">eg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="er">er
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="es">es
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="et">et
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="eu">eu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fi">fi
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fj">fj
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fk">fk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fm">fm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fo">fo
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="fr">fr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ga">ga
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gb">gb
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gd">gd
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ge">ge
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gg">gg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gh">gh
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gi">gi
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gl">gl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gm">gm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gp">gp
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gr">gr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gs">gs
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gt">gt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gu">gu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="gy">gy
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="hk">hk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="hm">hm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="hn">hn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="hr">hr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ht">ht
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="hu">hu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="id">id
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ie">ie
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="il">il
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="im">im
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="in">in
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="">
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="io">io
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="iq">iq
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ir">ir
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="is">is
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="it">it
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="je">je
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="jm">jm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="jo">jo
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="jp">jp
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ke">ke
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kg">kg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kh">kh
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ki">ki
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kn">kn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kr">kr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kw">kw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ky">ky
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="kz">kz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="la">la
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lb">lb
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lc">lc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="li">li
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lk">lk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lr">lr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ls">ls
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lt">lt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lu">lu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="lv">lv
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ly">ly
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ma">ma
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mc">mc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="md">md
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="me">me
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mg">mg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mk">mk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ml">ml
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mm">mm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mn">mn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mo">mo
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mp">mp
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mr">mr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ms">ms
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mt">mt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mu">mu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mv">mv
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mw">mw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mx">mx
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="my">my
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="mz">mz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="na">na
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nc">nc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ne">ne
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nf">nf
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ng">ng
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ni">ni
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nl">nl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="no">no
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="np">np
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nr">nr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nu">nu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="nz">nz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="om">om
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pa">pa
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pe">pe
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pf">pf
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pg">pg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ph">ph
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pk">pk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pl">pl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pn">pn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pr">pr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ps">ps
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pt">pt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="pw">pw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="py">py
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="qa">qa
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="re">re
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ro">ro
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="rs">rs
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ru">ru
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="rw">rw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sa">sa
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sb">sb
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sc">sc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sd">sd
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="se">se
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sg">sg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sh">sh
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="si">si
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sk">sk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sl">sl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sm">sm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sn">sn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="so">so
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sr">sr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="st">st
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="su">su
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sv">sv
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sy">sy
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="sz">sz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tc">tc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="td">td
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tf">tf
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tg">tg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="th">th
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tj">tj
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tk">tk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tl">tl
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tm">tm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tn">tn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="to">to
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tp">tp
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tr">tr
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tt">tt
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tv">tv
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tw">tw
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="tz">tz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ua">ua
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ug">ug
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="uk">uk
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="us">us
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="uy">uy
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="uz">uz
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="va">va
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="vc">vc
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ve">ve
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="vg">vg
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="vi">vi
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="vn">vn
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="vu">vu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ws">ws
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="ye">ye
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="yu">yu
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="za">za
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="zm">zm
+                        </label>
+                      </li>
+                      <li>
+                        <label>
+                          <input type="checkbox" checked data-tld="zw">zw
+                        </label>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </td>
+      </table>
+    </script>
+<script id="template-graph" type="text/template">
+      <div class="graph">
+        <svg class="graph"></svg>
+      </div>
+    </script>
+<script id="template-graph-bottom" type="text/template">
+      <div class="bar top">
+        <table class="buttons full graphButtons" id="data-buttons">
+          <tr></tr>
+        </table>
+      </div>
+    </script>
+<script id="template-data-buttons" type="text/template">
+      <td class="data" data-type="<%= data %>"><a><%= label %></a></td>
+    </script>
+<script id="template-table" type="text/template">
+      <table id="data-table">
+        <thead>
+          <tr id="theader"></tr>
+          <tr class="tablesorter-summary" id="tsummary"></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </script>
+<script id="template-search" type="text/template">
+      <div class="container small" id="search">
+        <div class="heading"><span class="title">Search for a Domain:</span></div>
+        <div class="domainsearch">
+          <input id="domainsearch">
+        </div>
+      </div>
+    </script>
+<script id="info-title-home" type="text/template">IPv6 adoption around the Globe</script>
+<script id="info-desc-home" type="text/template">
+      Welcome to IPv6Matrix.org.
+
+      The IPv6Matrix is a tool to gather and visualise data on IPv6 (Internet Protocol v6) deployment and accessibility from the top one million domain names around the world, since 2010.
+
+      <a data-bypass href="/about">More about the IPv6Matrix &raquo;</a>
+
+      The globe displays every countries' overall IPv6 adoption over time.
+
+      - Drag the globe to rotate.
+      - Drag the red slider to control the date.
+
+      This is only the surface of over 200 Gigabytes (and counting) of collected data.
+
+      <a href="/hosts">Continue to more detailed data &raquo;</a>
+
+    </script>
+<script id="info-title-hosts" type="text/template">IPv6 Hosts</script>
+<script id="info-desc-hosts" type="text/template">
+      This page displays an overview of IPv6 host adoption around the world.
+
+      A 'host' is a computer connected to a network, in this case it defined by a hostname entry in the DNS records for a domain (eg. www.example.com, mx.example.com or ns1.example.com).
+
+      A host may have have IPv4, IPv6 or both types of IP addresses listed in its DNS record using A and AAAA entries. If a host has a valid AAAA record it is considered an IPv6 enabled host.
+
+      The data shows the percentage of IPv6 uptake over time.
+
+    </script>
+<script id="info-title-dualstack" type="text/template">Dual Stack Hosts</script>
+<script id="info-desc-dualstack" type="text/template">
+      This page displays how many hosts have IPv4, IPv6 or both types of IP addresses listed in their DNS record.
+
+      IPv4 Only - Only 'A' found in DNS
+      IPv6 Only - Only 'AAAA' found in DNS
+      Dual Stack - Both 'A' and 'AAAA' found in DNS
+      No IP - neither 'A' or 'AAAA' found in DNS
+
+      'Dual Stack' refers to a side-by-side implementation of native IPv4 and IPv6. This is the most desirable type of IPv6 implementation as it avoids complex tunneling solutions.
+
+      The data shows a comparison between existing IPv4 implementations and the uptake of Dual Stack and IPv6 only implementations over time.
+
+    </script>
+<script id="info-title-ping" type="text/template">Host Ping (Response time)</script>
+<script id="info-desc-ping" type="text/template">
+      This page compares the average ping response times from IPv4 pings and IPv6 pings on Dual Stack hosts.
+
+      'Ping' is a network utility to test round-trip times for messages sent between hosts, measured in Milliseconds (ms). In this case, each host is Pinged by the IPv6Matrix crawler.
+      A higher Response time indicates a slow or problematic network or IP implementation, therefore lower Ping values are preferred.
+
+      The data shows a comparison between the average response times for 5 tests over IPv4 and IPv6.
+      Only dual stack hosts are included to give a fair comparison between accessing the same destination over the IPv4 or IPv6 internet.
+
+    </script>
+<script id="info-title-path" type="text/template">Host Path (Traceroute)</script>
+<script id="info-desc-path" type="text/template">
+      This page displays an overview of the average IPv4 and IPv6 traceroute length for Dual Stack hosts.
+
+      'Traceroute' is a network diagnostic tool for measuring the number of hops (intermediate routes / distance in a network) through which a message must travel to its destination.
+      In this case, the hop count to each host is measured from IPv6Matrix.
+      A high hop count indicates complex routing or tunneling that can affect response time, therefore shorter path lengths are preferred.
+
+      The data shows a comparison between the average IPv4 and IPv6 hop counts to Dual Stack hosts.
+
+    </script>
+<script id="info-title-reach" type="text/template">Host Reachability</script>
+<script id="info-desc-reach" type="text/template">
+      Most data on this website simply measures the number of IPv4 (A) and IPv6 (AAAA) records in the DNS. This does not neccesarily mean typical web services are actually available.
+
+      To check this, each host is tested for a successful response on any three protocols: HTTP, HTTPS, SMTPS depending on the DNS record entry types (WWW or MX).
+
+      HTTP - Websites (WWW hosts)
+      HTTPS - Secure websites (WWW hosts)
+      SMPTS - Secure email (MX hosts)
+
+      The data shows a comparison between services successfully reachable over these protocols via IPv4 and IPv6.
+
+    </script>
+<script id="info-title-domains" type="text/template">IPv6 Domains</script>
+<script id="info-desc-domains" type="text/template">
+      This page displays an overview of IPv6 enabled domains.
+
+      A domain name may have many different hosts for a particular server type, for example email (MX) but only one needs to have an IPv6 address for that domain to be able to send and recieve email over the IPv6 internet.
+
+      Here, a domain name is considered to have implemented IPv6 if it has one or more IPv6 (AAAA) entries in any of its DNS records, this includes web, name, mail and time servers.
+
+      Domains are geo located to a country based on the IPv4 entry for the domains main web server.
+
+    </script>
+<script id="info-title-search" type="text/template">Domain Search</script>
+<script id="info-desc-search" type="text/template">
+      This page displays a detailed breakdown of the IPv6 implementation for a specific domain.
+
+      The data is similar to that found throughout the rest of the IPv6Matrix website.
+
+    </script>
+<script id="info-title-country" type="text/template">Country Overview</script>
+<script id="info-desc-country" type="text/template">
+      This page displays an overview of a specific country's IPv6 metrics.
+
+      The data is similar to that found throughout the rest of the IPv6Matrix website.
+    </script>
+<script id="template-side-title" type="text/template">
+      <div class="sub"><%= sub %></div>
+      <div class="title"><%= title %></div>
+    </script>
+<script id="template-side-api" type="text/template">
+      <table class="buttons full" id="api-buttons">
+        <tr>
+          <td><a href="<%= json %>" data-bypass>JSON</a></td>
+          <td><a href="<%= xml %>" data-bypass>XML</a></td>
+          <td><a href="<%= html %>" data-bypass>HTML</a></td>
+          <td><a href="<%= csv %>" data-bypass>CSV</a></td>
+        </tr>
+      </table>
+    </script>

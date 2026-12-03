@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Tracking IPv6 connectivity around the world">
+    <meta name="author" content="IPv6 Matrix contributors">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/fontello.css">
+  <link rel="stylesheet" href="/css/go-web.css"></head>
+  <body>
+    <header class="container-full clearfix" id="header"><a id="title" href="/"><img class="logo" src="/images/logo.png"><img class="logo white" src="/images/logo_w.png">
+        <div>IPv6Matrix</div></a>
+      <ul id="menu">{{range .Navigation}}<li{{if eq $.Page .Key}} class="active"{{end}}><a href="{{.Path}}" data-bypass>{{.Label}}</a></li>{{end}}</ul>
+    </header>
+    <nav id="nav">
+    </nav>
+    <div id="page">
+      <div id="sidebar">
+        <div id="sidebar-inner">
+          <ul class="outer">
+            <li class="title"><a href="#credits">Credits</a></li>
+            <li><a href="#isoc">ISOC</a></li>
+            <li><a href="#nile">Nile University</a></li>
+            <li><a href="#soton">Southampton University</a></li>
+            <li><a href="#mythicbeasts">Mythic Beasts</a></li>
+            <li><a href="#silvermouse">Silvermouse</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="content-outer">
+        <div id="content">
+          <h1 id="credits">Credits</h1>
+          <p>IPv6Matrix gives open access to all analysed crawler data via a <b>RESTful</b> API.</p>
+          <p>The API has been designed to be easy to understand and to return information with an appropriate level of detail, in a variety of common data formats.</p>
+          <h2 id="mythicbeasts">Mythic Beasts</h2>
+          <p>The servers for this service (both the webserver and crawler) are kindly provided by <a href="https://www.mythic-beasts.com/">Mythic Beasts</a></p>
+          <h2 id="silvermouse">Silvermouse</h2>
+          <p>In 2021 James Lawrie from <a href="https://silvermou.se/">Silvermouse</a> extracted the webserver, crawler, and history from two disk images provided by ISOC.</p>
+          <p>The crawler was written in Python2 and the webserver in NodeJS 0.10. A subcontractor (Robert Sandiford) updated the webserver to use a modern version of NodeJS.</p>
+          <p>James rewrote the Python application in Python3, and reconfigured it to store the data in SQLite as the crawl proceeded.</p>
+          <p>This allowed the crawler to only check each host once (many domains share MX, or CDN A/AAAA records), and also to resume in case of a crash.</p>
+          <p>The new version was released in December 2021.</p>
+        </div>
+      </div>
+    </div>
+
+  {{if .Demo}}<aside id="demo-banner" title="Illustrative measurements; not a live crawl">Demo data</aside>{{end}}<div id="data-status" role="status" hidden></div></body>
+</html>

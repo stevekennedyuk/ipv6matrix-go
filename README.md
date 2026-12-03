@@ -1,12 +1,14 @@
-# IPv6 Matrix Go crawler
+# IPv6 Matrix in Go
 
-A standalone Go implementation of the [IPv6 Matrix crawler](https://github.com/Internet-Society-UK/ipv6matrix).
+A Go implementation of the [IPv6 Matrix project](https://github.com/Internet-Society-UK/ipv6matrix).
 It discovers NS and MX records, generates WWW and NTP hostnames, resolves one IPv4
 and IPv6 address per host, measures each unique IP once, and exports CSV files
-and optional daily MySQL summaries for the existing webserver.
+and optional daily MySQL summaries. A separate Go HTTP server serves the existing
+visualisations and public data API from embedded templates and static assets.
 
-This is an initial implementation, not a replacement webserver. Validate it
-against representative production crawls before replacing the Python deployment.
+Validate the crawler against representative production crawls before replacing
+the Python deployment. The webserver preserves the original browser visualisations
+while replacing the Node/Express/Pug server with Go.
 Automated tests use fixtures and local network services, not a million-domain crawl.
 
 ## Build and run
@@ -39,6 +41,87 @@ DNS transport/server failures are retried using `dns_attempts`. NXDOMAIN and
 successful responses without the requested record are definitive absences.
 Persistent resolver failures stop the stage without recording it as complete.
 Truncated UDP answers are retried over TCP; CNAME chains have a bounded depth.
+
+## Website and data API
+
+`make build` now builds two independent binaries: `bin/ipv6matrix-go` for crawling
+and `bin/ipv6matrix-web` for the website/API. No Node.js, npm, Pug compiler, or
+external static directory is needed to build or run the website. Browser charts
+continue to use the bundled JavaScript libraries from the original project.
+
+Preview the complete site with explicitly labelled, illustrative data:
+
+```sh
+./bin/ipv6matrix-web -demo -listen 127.0.0.1:3000
+```
+
+Open `http://127.0.0.1:3000/`. Demo mode is separate from live data and writes no
+crawler state. It supplies sample history for the map, graphs, tables, country
+views and domain searches (`example.com`, `example.net`, `example.org`).
+
+For real summaries, set `IPV6MATRIX_MYSQL_DSN` and start the server without
+`-demo`. Use a SELECT-only MySQL account, separate from the crawler's publishing
+account. `-mysql-dsn-env` selects another variable name. No database is required
+for static pages: if it is unconfigured or unavailable, the API returns a safe
+503 and the interface displays a data-unavailable message. Connections recover
+through the database pool without restarting the webserver.
+
+```sh
+./bin/ipv6matrix-web -listen 127.0.0.1:3000
+```
+
+The default bind address is loopback. For deployment, place a reverse proxy with
+TLS in front of it, preserve the Host header for format subdomains, and configure
+`deploy/ipv6matrix-web.service` for your service account and install path. Its
+`/etc/ipv6matrix-web.env` file should supply the DSN. The webserver requires no
+raw-socket privileges and is independent of crawl execution.
+
+### Web routes
+
+The original `/`, `/hosts`, `/dualstack`, `/ping`, `/path`, `/reach`, `/domains`,
+`/domain`, `/domain-<domain>` and `/country-<code>` pages are served, including
+metric-specific `/hosts/country-GB` style deep links. `/about`, `/api` and
+`/credits` are native Go-rendered pages. The preserved interface also has
+small-screen navigation/layout overrides and no automatic third-party font or
+analytics requests.
+
+### API routes
+
+`/json`, `/xml`, `/html` and `/csv` select the data format. `/data` negotiates
+using the `Accept` header; absent/wildcard headers default to JSON and unsupported
+types return 406. Format subdomains such as `json.example.org/hosts` work when
+the proxy preserves the original Host. The API documentation is served at `/api`.
+
+| Resource | Groupings |
+| --- | --- |
+| `/json/hosts` | `country`, `tld`, `type` |
+| `/json/dualstack` | `country`, `tld`, `type` |
+| `/json/ping` | `country`, `tld`, `type` |
+| `/json/path` | `country`, `tld`, `type` |
+| `/json/domains` | `country`, `tld` |
+| `/json/reach` | `country`, `tld`, `service` |
+
+Append `/group-country` and optionally `/country-GB`. Host metrics accept a
+comma-separated `types` filter, and summaries accept `tlds` and non-negative
+`min-sample`. `from=YYYY-MM-DD` and `to=YYYY-MM-DD` limit summary/domain history.
+JSON retains the date/group hierarchy expected by the visualisations, with ISO
+`YYYY-MM-DD` date keys and numeric measurement values. CSV uses proper quoting,
+XML is escaped, and the HTML format renders an escaped data table.
+
+Domain detail: `/json/domain-example.com` (nested by date, then domain).
+Domain autocomplete: `/json/domain/search-exa` (a flat, sorted list, at most
+20 results). Search wildcard characters are treated literally.
+Country overview: `/json/country-GB` (nested by date, then country).
+
+Invalid filters and empty results return 400; oversized results return 413;
+database/query failures return 503 without exposing SQL or connection details.
+`-query-timeout` defaults to 10 seconds and `-max-rows` to 100000. Narrow filters
+when a result is too large. The API only executes parameterised SELECT queries.
+
+`/healthz` checks the HTTP process. `/readyz` checks database connectivity for
+API/all modes, and page readiness in `-mode web`. `-mode api` excludes the UI;
+`-mode web` excludes API endpoints for deployments routing them separately.
+Static assets have ETags; GET and HEAD are supported. Other methods return 405.
 
 ## Optional measurements
 
@@ -122,7 +205,7 @@ historical measurement parity. Deliberate corrections include:
   1500-byte value is substituted.
 
 Configuration uses JSON rather than `config.props`. No Python runtime is needed.
-The existing frontend can read the MySQL summaries.
+The Go webserver can read the same MySQL summaries as the original frontend.
 
 ## MySQL publication
 
@@ -154,7 +237,11 @@ make build
 make linux
 ```
 
-Tests cover discovery, DNS transport and error handling, SMTP/STARTTLS, shared
+Web tests cover routes, SQL filters, response formats, escaping, asset embedding,
+subdomains, request limits, database outages and graceful shutdown. The MySQL CI
+job also exercises the API against real MySQL to verify date/numeric decoding.
+
+Crawler tests cover discovery, DNS transport and error handling, SMTP/STARTTLS, shared
 addresses and services, cancellation, transaction rollback, file locking,
 recovery, CSV output and the CLI workflow. Real ICMP and traceroute need a
 separate Linux validation run; statistics and the helper protocol use fixtures.
@@ -167,7 +254,8 @@ and a separate MySQL 8.0 service.
 
 ## Source acknowledgements
 
-The measurement model, compatible schemas, blacklist and IPv6 prefix data
+The measurement model, compatible schemas, original frontend templates/static
+assets, blacklist and IPv6 prefix data
 originate from Internet Society UK's IPv6 Matrix project. The prefix file retains
 its attribution to Olivier MJ Crepin-Leblond. Existing source notices are retained;
 no new licence is assigned to copied upstream files.
