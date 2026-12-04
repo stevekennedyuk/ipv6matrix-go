@@ -255,7 +255,6 @@ and a separate MySQL 8.0 service.
 ## Source acknowledgements
 
 The measurement model, compatible schemas, original frontend templates/static
-assets, blacklist and IPv6 prefix data
-originate from Internet Society UK's IPv6 Matrix project. The prefix file retains
-its attribution to Olivier MJ Crepin-Leblond. Existing source notices are retained;
-no new licence is assigned to copied upstream files.
+assets, blacklist and IPv6 prefix data are attributed to ISOC UK (Internet Society
+UK Chapter), from its IPv6 Matrix project. Other existing source notices are
+retained; no new licence is assigned to copied upstream files.
